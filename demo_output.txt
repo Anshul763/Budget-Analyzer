@@ -1,0 +1,81 @@
+NOTE: all figures below come from SYNTHETIC SAMPLE DATA (fixed random seed).
+
+=== 1. MONTHLY SUMMARY (Rs.) ===
+          Income  Expenses  Savings  Savings %  Budget used %
+Month                                                        
+2026-07  15000.0   14416.0    584.0        3.9           90.1
+2026-08  18500.0   15990.0   2510.0       13.6           99.9
+2026-09  15000.0   14856.0    144.0        1.0           92.8
+2026-10  18500.0   20091.0  -1591.0       -8.6          125.6
+
+=== 2. SPENDING BY CATEGORY AND MONTH (Rs.) ===
+month          2026-07  2026-08  2026-09  2026-10    Total  Share %
+category                                                           
+Rent            5500.0   5500.0   5500.0   5500.0  22000.0     33.7
+Food            4073.0   4641.0   5005.0   5555.0  19274.0     29.5
+Shopping        1280.0   1854.0   1624.0   4952.0   9710.0     14.9
+Bills           1392.0   1762.0   1266.0   1731.0   6151.0      9.4
+Travel          1853.0   1615.0   1143.0   1428.0   6039.0      9.2
+Subscriptions    318.0    318.0    318.0    318.0   1272.0      1.9
+Healthcare         0.0    300.0      0.0    607.0    907.0      1.4
+
+=== 3. KEY INSIGHTS ===
+1. Highest-spending category overall: Rent (Rs.22,000.00, 33.7% of all spending).
+2. Excluding Rent (a fixed cost), the biggest flexible category is Food (29.5% of all spending).
+3. Spending was highest in 2026-10 (Rs.20,091.00) and lowest in 2026-07 (Rs.14,416.00), a gap of Rs.5,675.00.
+4. 2026-09 -> 2026-10: Shopping rose the most (Rs.3,328.00, +205%).
+5. Savings rate ranged from -8.6% (2026-10) to 13.6% (2026-08).
+6. Weekends (2 of 7 days = 28.6% of days) account for 26.0% of spending.
+7. Most-used payment method by value: UPI (71.3% of spending).
+8. Months over the Rs.16,000.00 budget: 2026-10.
+
+--- Budget alerts for 2026-10 (decision-tree outcomes) ---
+[EXCEEDED_RISING] Overall: EXCEEDED by Rs.4,091.00 and 33% above your usual spend. Review recent purchases and cut back.
+    path: Budget set? YES  ->  Spent > limit? YES (126% used)  ->  Spending >20% above usual? YES (33% above)
+[EXCEEDED_RISING] Food: EXCEEDED by Rs.1,055.00 and 21% above your usual spend. Review recent purchases and cut back.
+    path: Budget set? YES  ->  Spent > limit? YES (123% used)  ->  Spending >20% above usual? YES (21% above)
+[WARNING] Travel: 95% of the limit used, Rs.72.00 left. Slow down.
+    path: Budget set? YES  ->  Spent > limit? NO (95% used)  ->  Usage >= 80%? YES
+[EXCEEDED_RISING] Shopping: EXCEEDED by Rs.2,952.00 and 212% above your usual spend. Review recent purchases and cut back.
+    path: Budget set? YES  ->  Spent > limit? YES (248% used)  ->  Spending >20% above usual? YES (212% above)
+[WARNING] Bills: 96% of the limit used, Rs.69.00 left. Slow down.
+    path: Budget set? YES  ->  Spent > limit? NO (96% used)  ->  Usage >= 80%? YES
+[SAFE] Healthcare: on track (61% used).
+    path: Budget set? YES  ->  Spent > limit? NO (61% used)  ->  Usage >= 80%? NO
+[SAFE] Subscriptions: on track (71% used).
+    path: Budget set? YES  ->  Spent > limit? NO (71% used)  ->  Usage >= 80%? NO
+
+Suggestion: Food is your biggest flexible category (29.5% of spending) - the best place to look for savings.
+
+=== 4. TOP 5 EXPENSES (ranked with merge sort) ===
+1. Rs.5,500.00 | 03-10-2026 | Rent | UPI | Monthly rent share
+2. Rs.5,500.00 | 03-09-2026 | Rent | UPI | Monthly rent share
+3. Rs.5,500.00 | 03-08-2026 | Rent | UPI | Monthly rent share
+4. Rs.5,500.00 | 03-07-2026 | Rent | UPI | Monthly rent share
+5. Rs.1,789.00 | 10-10-2026 | Shopping | UPI | Clothes / accessories
+
+=== 5. SORTING EFFICIENCY COMPARISON ===
+   n         Algorithm Comparisons  Time (ms)
+  25       Bubble sort         290      0.033
+  25    Insertion sort         179      0.019
+  25        Merge sort          87      0.029
+  25 Built-in sorted()           -      0.001
+ 100       Bubble sort       4,950      0.473
+ 100    Insertion sort       2,430      0.210
+ 100        Merge sort         543      0.133
+ 100 Built-in sorted()           -      0.003
+ 400       Bubble sort      79,745      8.120
+ 400    Insertion sort      38,455      3.464
+ 400        Merge sort       2,967      0.665
+ 400 Built-in sorted()           -      0.031
+1600       Bubble sort   1,273,947    144.416
+1600    Insertion sort     659,365     62.019
+1600        Merge sort      15,021      2.841
+1600 Built-in sorted()           -      0.123
+(Comparison counts are exact and repeatable; times vary slightly per run.)
+
+Charts saved:
+  output/chart1_income_vs_expenses.png
+  output/chart2_category_vs_limit.png
+  output/chart3_category_trend.png
+  output/chart4_sorting_comparison.png
